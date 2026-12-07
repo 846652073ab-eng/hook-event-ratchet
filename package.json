@@ -1,0 +1,35 @@
+{
+  "name": "hook-event-ratchet",
+  "version": "0.3.0",
+  "type": "module",
+  "description": "Re-pin the working frame before every request; block authorization asks and continue. Ships desensitize and opensource skills.",
+  "license": "MIT",
+  "author": "846652073ab-eng",
+  "keywords": ["zcode", "plugin", "hooks", "ratchet", "prompt-frame", "desensitize", "opensource"],
+  "scripts": {
+    "test": "node test/run.mjs",
+    "lint": "node skills/opensource/scripts/lint.mjs .",
+    "scan": "node src/scan.mjs .",
+    "release": "node tools/release.mjs",
+    "check": "npm test && npm run lint"
+  },
+  "engines": { "node": ">=20" },
+  "files": [
+    ".zcode-plugin/",
+    ".claude-plugin/",
+    "hooks/",
+    "src/",
+    "skills/",
+    "docs/",
+    "examples/",
+    "rule.md",
+    "README.md",
+    "ARCHITECTURE.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "llms.txt"
+  ],
+  "bin": { "ratchet": "tools/release.mjs" }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "hook-event-ratchet",
+  "version": "0.3.0",
+  "description": "Re-pin the working frame before every request; block authorization asks and continue. Ships desensitize and opensource skills.",
+  "author": { "name": "846652073ab-eng" },
+  "license": "MIT",
+  "engines": { "zcode": "^4.1.2" },
+  "hooks": "./hooks/hooks.json",
+  "skills": "./skills"
+}

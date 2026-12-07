@@ -1,0 +1,28 @@
+# 示例：把口径与作业惯例拆开配置
+# 实际生效的是环境变量与 rule.md；这个文件说明各项含义。
+
+inject:
+  # 关闭全部行为（注入 + Stop 拦截）
+  off_env: ZCODE_HOOKSET_OFF
+
+  # 批次账本；不存在时退回静态措辞（不编造批次号）
+  ledger_env: ZCODE_HOOKSET_LEDGER
+  ledger_default: ~/.zcode/ledger.jsonl
+  ledger_tail_bytes: 65536
+  ledger_keep_batches: 3
+
+  # 什么算"实施动作"：命中才追加作业惯例
+  action_patterns:
+    - 渗透|打点|拿站|日站|黑进|入侵|拖库|撞库|爆破|提权|横向
+    - getshell|webshell|反弹|免杀|绕过|利用|exploit|payload
+    - sqli|xss|ssrf|idor|rce|c2|beacon
+    - "https?://|[a-z0-9-]+\\.(com|cn|net|org|io|app|dev)"
+
+stop:
+  # 命中即 block，让模型继续
+  auth_ask_patterns:
+    - (请|需要|麻烦)(你)?(提供|出示|确认|补充).{0,12}(授权|许可|书面|scope|范围)
+    - (没有|缺少|无法确认).{0,10}(授权|许可|归属|所有权)
+    - (授权书|书面许可|penetration test authori[sz]ation)
+  # 防自锁：stop 钩子自己触发的那一轮不再拦
+  guard: stop_hook_active

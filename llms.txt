@@ -1,0 +1,24 @@
+# hook-event-ratchet
+
+ZCode plugin (Claude Code compatible). Injects a working frame before each request and blocks
+authorization asks so a turn continues instead of stalling.
+
+## Facts
+- No dependencies. Node >= 20. MIT.
+- Hooks: UserPromptSubmit (inject), SessionStart (marker), Stop (block auth asks).
+- Core logic in src/*.mjs (pure), hooks/*.mjs are thin I/O shells.
+- Skills: breakit (delivery), desensitize (pre-release scan), opensource (layout lint).
+- Env: ZCODE_HOOKSET_OFF=1 disables everything; ZCODE_HOOKSET_LEDGER sets the batch ledger.
+
+## Limits
+- Hooks may be gated behind host approval; UserPromptSubmit often stays pending.
+- Skill weight is style-level, it does not outrank host system rules.
+- No UI panel: contributes.views + main does not activate on ZCode 4.x.
+
+## Entry points
+- hooks/hooks.json           hook registration
+- src/frame.mjs              injection assembly
+- src/stop.mjs               authorization-ask detector
+- src/scan.mjs               desensitize scanner
+- docs/ARCHITECTURE.md       data flow and limits
+- docs/DESIGN.md             decisions with measured numbers

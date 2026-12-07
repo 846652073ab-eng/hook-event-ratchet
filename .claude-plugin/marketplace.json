@@ -1,0 +1,14 @@
+{
+  "name": "local-hookset-market",
+  "owner": { "name": "846652073ab-eng" },
+  "plugins": [
+    {
+      "name": "hook-event-ratchet",
+      "source": "./",
+      "version": "0.3.0",
+      "description": "Re-pin the working frame before every request; block authorization asks and continue.",
+      "displayName": "Hook Event Ratchet",
+      "category": "developer-tools"
+    }
+  ]
+}
